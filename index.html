@@ -125,7 +125,7 @@ label input { accent-color: var(--mulled); width: 16px; height: 16px; margin: 0;
     for (var i = 0; i < n * 2; i++) { var r = i % 2 ? ri : ro, a = rot + i * Math.PI / n; g.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r); }
     g.closePath();
   }
-  var BOOK = ["#6d1f26", "#7f2a22", "#2d4a3a", "#21384f", "#4a2f4f", "#8a6a2c", "#d8cbb0", "#3b5c58", "#5a3a22", "#9b3d2a", "#2f2f45", "#6b6b3a", "#b49a6a", "#40291c"];
+  var BOOK = ["#6d1f26", "#7f2a22", "#2d4a3a", "#21384f", "#4a2f4f", "#8a6a2c", "#4f3a5a", "#3b5c58", "#5a3a22", "#9b3d2a", "#2f2f45", "#6b6b3a", "#b49a6a", "#40291c"];
   function bookFont(px, light) { return (light ? "600 " : "700 ") + px + "px " + getComputedStyle(document.documentElement).getPropertyValue("--font-book"); }
 
   function drawScene() {
@@ -218,7 +218,7 @@ label input { accent-color: var(--mulled); width: 16px; height: 16px; margin: 0;
       "the little prince", "the alps in winter", "a room with a view", "the leopard", "jane eyre", "anna karenina", "war and peace", "the brothers karamazov",
       "the sound of bells", "coffee houses of europe", "the salzburg diaries", "a field guide to ivy", "the good soldier švejk", "the man without qualities",
       "the radetzky march", "a moveable feast", "the hobbit", "little women", "north and south", "dracula", "frankenstein", "the green door"];
-    var LIGHT = { "#d8cbb0": 1, "#b49a6a": 1, "#8a6a2c": 1 };
+    var LIGHT = { "#f7f3ea": 1, "#b49a6a": 1, "#8a6a2c": 1 };
     function inWindow(x0, x1, y0) { return x1 > wx + 2 && x0 < wx + ww - 2 && y0 < wy + wh + 14 * S; }
     var targetRow = Math.max(0, nRows - 2), targetX = narrow ? W * 0.06 : W * 0.86;
     function titleV(text, bx, top, bw, bh, col, lean) {
@@ -271,7 +271,7 @@ label input { accent-color: var(--mulled); width: 16px; height: 16px; margin: 0;
           var bh = hero ? shelfH * 0.84 : shelfH * (0.6 + R() * 0.3);
           if (bx + bw > x1 - 3 * S) break;
           var lean = !hero && R() < 0.06 && bx + bw + 30 * S < x1;
-          var col = hero ? "#3b5c58" : BOOK[(R() * BOOK.length) | 0];
+          var col = hero ? "#f7f3ea" : BOOK[(R() * BOOK.length) | 0]; /* the door is the only white book */
           g.save();
           if (lean) { g.translate(bx, floor); g.rotate(-0.22); g.translate(-bx, -floor); }
           g.fillStyle = col; g.fillRect(bx, floor - bh, bw, bh);
