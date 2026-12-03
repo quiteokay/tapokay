@@ -511,6 +511,7 @@ label input { accent-color: var(--mulled); width: 16px; height: 16px; margin: 0;
       });
   });
 })();
+if ("serviceWorker" in navigator) { try { navigator.serviceWorker.register("/sw.js").catch(function () {}); } catch (e) {} }
 </script>
 </body>
 </html>
